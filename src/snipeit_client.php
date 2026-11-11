@@ -1723,6 +1723,9 @@ function fetch_all_hardware_from_snipeit(int $maxResults = 0, bool $allowRespons
         $params = [
             'limit'  => $limit,
             'offset' => $offset,
+            // A unique, stable order prevents assets repeating across pages.
+            'sort'   => 'id',
+            'order'  => 'asc',
         ];
 
         $data = snipeit_request('GET', 'hardware', $params, $allowResponseCache);
@@ -2087,6 +2090,8 @@ function list_assets_by_model(int $modelId, int $maxResults = 300): array
             'model_id' => $modelId,
             'limit'    => $limit,
             'offset'   => $offset,
+            'sort'     => 'id',
+            'order'    => 'asc',
         ];
 
         $chunk = snipeit_request('GET', 'hardware', $params);

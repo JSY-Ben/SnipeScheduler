@@ -1,5 +1,11 @@
 # Changelog
 
+## [v1.7.11](https://github.com/JSY-Ben/SnipeScheduler/releases/tag/v1.7.11) - 11/11/2026
+
+### Missing assets in the catalogue and reservation checkout
+
+- Fixed an issue where some requestable assets could be missing from the catalogue and reservation checkout asset lists, even though they could be checked out using their asset tag in Quick Checkout. When fetching inventory from Snipe-IT in batches, assets could arrive in an inconsistent order, causing some to be fetched twice and others to be missed. Inventory is now fetched in asset ID order so each batch continues consistently from the previous one. After updating, run the inventory cache sync or wait for the next scheduled sync to refresh the asset lists.
+
 ## [v1.7.10](https://github.com/JSY-Ben/SnipeScheduler/releases/tag/v1.7.10) - 17/10/2026
 
 ### Cache Update Changes
